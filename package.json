@@ -1,0 +1,12 @@
+{
+  "name": "monarch-corporation",
+  "version": "1.0.0",
+  "description": "Interactive web-based corporation management game",
+  "main": "index.html",
+  "scripts": {
+    "start": "open index.html"
+  },
+  "keywords": ["game", "economy", "corporation"],
+  "author": "zeras644-ai",
+  "license": "MIT"
+}
