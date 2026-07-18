@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monarch Corporation | Экономика</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+    <style>
+        /* ==========================================================
+               ГЛОБАЛЬНЫЕ СТИЛИ И АНИМИРОВАННЫЙ ФОН
+            ========================================================== */
+        :root {
+            --gold: #D4AF37;
+            --gold-dark: #A8863C;
+            --black: #0B0D11;
+            --surface: #13161D;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --green: #10B981;
+            --red: #EF4444;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        /* Анимированный премиум-фон */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            line-height: 1.5;
+            overflow-x: hidden;
+            padding-top: 90px;
+            background-color: var(--black);
+            background-image: 
+                radial-gradient(ellipse at 10% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        /* Золотые частицы (движение) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20% 30%, rgba(212, 175, 55, 0.3), transparent),
+                radial-gradient(2px 2px at 40% 70%, rgba(212, 175, 55, 0.2), transparent),
+                radial-gradient(2px 2px at 60% 40%, rgba(212, 175, 55, 0.3), transparent),
+                radial-gradient(2px 2px at 80% 10%, rgba(212, 175, 55, 0.2), transparent),
+                radial-gradient(2px 2px at 10% 90%, rgba(212, 175, 55, 0.3), transparent);
+            background-size: 200px 200px;
+            animation: floatParticles 20s infinite linear;
+            pointer-events: none;
+            z-index: -1;
+        }
+        @keyframes floatParticles {
+            0% { transform: translateY(0px) rotate(0deg); opacity: 0.6; }
+            50% { transform: translateY(-30px) rotate(180deg); opacity: 1; }
+            100% { transform: translateY(0px) rotate(360deg); opacity: 0.6; }
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 10px; }
+
+        /* Стекло */
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+        .glass:hover { border-color: rgba(212, 175, 55, 0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.5); }
+
+        /* Кнопки */
+        .btn { border: none; padding: 10px 24px; border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.25s; font-size: 0.95rem; }
+        .btn-gold { background: var(--gold); color: var(--black); }
+        .btn-gold:hover { transform: scale(1.02); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.4); }
+        .btn-outline { background: transparent; border: 1px solid var(--text-muted); color: var(--text); }
+        .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+        .btn-green { background: var(--green); color: #fff; }
+        .btn-tg { background: #24A1DE; color: #fff; display: inline-flex; align-items: center; gap: 8px; }
+
+        input, textarea {
+            width: 100%; padding: 12px; background: rgba(0,0,0,0.4); border: 1px solid #2A2E38;
+            color: var(--text); border-radius: 10px; margin: 8px 0 16px; font-family: inherit;
+        }
+        input:focus, textarea:focus { outline: 1px solid var(--gold); border-color: transparent; }
+
+        /* ==========================================================
+               НАВИГАЦИЯ
+            ========================================================== */
+        .navbar {
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: rgba(11, 13, 17, 0.9); backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 16px 24px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; height: 80px;
+        }
+        .logo { font-size: 1.6rem; font-weight: 900; background: linear-gradient(135deg, #ffffff, var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-links { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; align-items: center; }
+        .nav-links::-webkit-scrollbar { display: none; }
+        .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; white-space: nowrap; transition: 0.2s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+
+        /* ==========================================================
+               МАКЕТ
+            ========================================================== */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .page { display: none; animation: fadeUp 0.5s ease; }
+        .page.active { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+        .stat-card h4 { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; }
+        .stat-card .val { font-size: 2.2rem; font-weight: 800; margin-top: 6px; }
+        
+        .list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .list-item:last-child { border-bottom: none; }
+
+        .item-card { background: rgba(0,0,0,0.3); padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+
+        /* Админка */
+        #admin-lock { max-width: 400px; margin: 40px auto; text-align: center; }
+        #admin-panel { display: none; border: 2px solid var(--red); }
+        .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        @media (max-width: 768px) {
+            .navbar { flex-wrap: wrap; height: auto; padding: 12px 16px; gap: 8px; }
+            body { padding-top: 130px; }
+            .grid-2, .admin-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo" onclick="switchPage('home')">MONARCH</div>
+        <div class="nav-links">
+            <a class="active" onclick="switchPage('home')">Главная</a>
+            <a onclick="switchPage('news')">Новости</a>
+            <a onclick="switchPage('jobs')">Работа</a>
+            <a onclick="switchPage('business')">Бизнесы</a>
+            <a onclick="switchPage('profile')">Профиль</a>
+            <a onclick="switchPage('admin')" style="color: var(--red); font-weight: bold;"><i class="ri-shield-star-line"></i> Админ</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ГЛАВНАЯ -->
+        <div id="page-home" class="page active">
+            <div class="grid-3">
+                <div class="glass stat-card"><h4>Ваш баланс</h4><div class="val gold" id="ui-balance">$ 0</div></div>
+                <div class="glass stat-card"><h4>Банк Monarch</h4><div class="val gold" id="ui-bank-balance">$ 0</div></div>
+                <div class="glass stat-card"><h4>Онлайн</h4><div class="val green" id="ui-online">0</div></div>
+            </div>
+            <div class="glass"><h4><i class="ri-newspaper-line" style="color:var(--gold);"></i> Последние новости</h4><div id="ui-news-list" style="margin-top:12px;"></div></div>
+        </div>
+
+        <!-- НОВОСТИ -->
+        <div id="page-news" class="page glass">
+            <h2><i class="ri-news-line" style="color:var(--gold);"></i> Все новости</h2>
+            <div id="ui-full-news" style="margin-top:16px;"></div>
+        </div>
+
+        <!-- РАБОТА -->
+        <div id="page-jobs" class="page glass">
+            <h2><i class="ri-briefcase-4-line" style="color:var(--gold);"></i> Центр карьеры</h2>
+            <div style="margin-top:20px;">
+                <h4 style="color:var(--text-muted); margin-bottom:10px;">👨‍💼 Сотрудники корпорации</h4>
+                <div id="ui-employees-list" class="glass" style="padding:12px; margin-bottom:20px; background:rgba(0,0,0,0.2);">
+                    <p style="color:var(--text-muted);">Список сотрудников пуст. Наймите персонал в админ-панели.</p>
+                </div>
+                
+                <h4 style="color:var(--text-muted); margin-bottom:10px;">📋 Открытые вакансии</h4>
+                <div id="ui-jobs-list"></div>
+            </div>
+        </div>
+
+        <!-- БИЗНЕСЫ -->
+        <div id="page-business" class="page glass">
+            <h2><i class="ri-store-3-line" style="color:var(--gold);"></i> Мои бизнесы</h2>
+            <div id="ui-business-list" style="margin-top:16px;"></div>
+        </div>
+
+        <!-- ПРОФИЛЬ -->
+        <div id="page-profile" class="page glass">
+            <h2><i class="ri-user-3-line" style="color:var(--gold);"></i> Личный кабинет</h2>
+            <div style="margin-top:16px;">
+                <p><b>Баланс:</b> <span class="gold" id="ui-prof-balance">$ 0</span></p>
+                <p><b>Должность:</b> <span id="ui-prof-job">Безработный</span></p>
+                <p><b>Бизнесов:</b> <span id="ui-prof-business">0</span></p>
+                <p style="margin-top:12px;"><a href="https://t.me/Zloypankrationists" target="_blank" class="btn btn-tg"><i class="ri-telegram-fill"></i> Связаться с владельцем</a></p>
+            </div>
+        </div>
+
+        <!-- АДМИНКА -->
+        <div id="page-admin" class="page">
+            <div id="admin-lock" class="glass">
+                <h3 style="color:var(--red);">🔐 Вход</h3>
+                <input type="password" id="admin-pass-input" placeholder="Пароль" style="max-width:200px; margin:16px auto;">
+                <button class="btn btn-gold" onclick="checkAdminPass()">Войти</button>
+            </div>
+            <div id="admin-panel" class="glass">
+                <h2 style="color:var(--red);">Панель управления</h2>
+                <div class="admin-grid">
+                    <div><h4>💰 Баланс Банка</h4><input type="number" id="adm-bank-balance"><button class="btn btn-gold" onclick="adminSetBank()">Обновить</button></div>
+                    <div><h4>📰 Новая новость</h4><textarea id="adm-news-text" rows="2"></textarea><button class="btn btn-gold" onclick="adminPublishNews()">Опубликовать</button></div>
+                    <div><h4>🎮 Онлайн</h4><input type="number" id="adm-online"><button class="btn btn-gold" onclick="adminSetOnline()">Установить</button></div>
+                    <div><h4>🛠 Выдать деньги</h4><input type="number" id="adm-give-money"><button class="btn btn-gold" onclick="adminGiveMoney()">Выдать</button></div>
+                    
+                    <div style="grid-column: 1/-1; border-top: 1px solid rgba(255,255,255,0.1); padding-top:20px;">
+                        <h4>👤 Управление персоналом (Сотрудники)</h4>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <input type="text" id="adm-employee-name" placeholder="Имя сотрудника" style="width:auto; flex:1;">
+                            <input type="text" id="adm-employee-role" placeholder="Должность" style="width:auto; flex:1;">
+                            <button class="btn btn-gold" onclick="adminAddEmployee()">Добавить</button>
+                        </div>
+                        <div id="ui-admin-employees" style="margin-top:12px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- БАЗА ДАННЫХ ---
+        const defaultDB = {
+            player: { balance: 15000, job: null, businesses: [] },
+            bankBalance: 4820000000,
+            online: 0,
+            employees: [],
+            news: [{ text: "Добро пожаловать в Monarch Corporation!", date: new Date().toLocaleString() }],
+            availableJobs: [
+                { name: "Уборщик", salary: 1500 },
+                { name: "Охранник", salary: 2500 },
+                { name: "Менеджер", salary: 5000 },
+                { name: "Аналитик", salary: 8000 },
+                { name: "Директор департамента", salary: 12000 },
+                { name: "Управляющий холдингом", salary: 25000 }
+            ],
+            availableBusinesses: [
+                { name: "Киоск", cost: 25000, income: 2000 },
+                { name: "Кафе", cost: 100000, income: 5000 },
+                { name: "IT-студия", cost: 250000, income: 15000 },
+                { name: "Автосалон", cost: 500000, income: 35000 },
+                { name: "Завод", cost: 1500000, income: 100000 }
+            ]
+        };
+        let DB = {};
+
+        function loadDB() {
+            const raw = localStorage.getItem('monarch_v3_db');
+            DB = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultDB));
+            saveDB();
+        }
+        function saveDB() { localStorage.setItem('monarch_v3_db', JSON.stringify(DB)); updateUI(); }
+
+        // --- UI ОБНОВЛЕНИЕ ---
+        function updateUI() {
+            const p = DB.player;
+            document.getElementById('ui-balance').innerText = '$ ' + p.balance.toLocaleString();
+            document.getElementById('ui-bank-balance').innerText = '$ ' + DB.bankBalance.toLocaleString();
+            document.getElementById('ui-online').innerText = DB.online;
+            document.getElementById('ui-prof-balance').innerText = '$ ' + p.balance.toLocaleString();
+            document.getElementById('ui-prof-job').innerText = p.job ? p.job.name : 'Безработный';
+            document.getElementById('ui-prof-business').innerText = p.businesses.length;
+
+            // Новости
+            let newsHTML = DB.news.map(n => `<div class="list-item">📌 ${n.text} <span style="color:var(--text-muted); font-size:0.8rem;">${n.date}</span></div>`).join('');
+            document.getElementById('ui-news-list').innerHTML = newsHTML || 'Новостей нет';
+            document.getElementById('ui-full-news').innerHTML = newsHTML;
+
+            // Сотрудники (Работа)
+            let empHTML = DB.employees.length ? DB.employees.map(e => 
+                `<div class="list-item"><span>👤 ${e.name}</span><span style="color:var(--gold);">${e.role}</span></div>`
+            ).join('') : '<p style="color:var(--text-muted);">Список сотрудников пуст.</p>';
+            document.getElementById('ui-employees-list').innerHTML = empHTML;
+
+            // Вакансии (с TG переходом)
+            let jobsHTML = DB.availableJobs.map(job => {
+                const isCurrent = p.job && p.job.name === job.name;
+                return `<div class="item-card">
+                    <div><b>${job.name}</b><br><span style="color:var(--gold);">+$${job.salary}/день</span></div>
+                    ${isCurrent ? '<span class="btn btn-green" style="padding:4px 12px;">Работаете</span>' : 
+                    `<a href="https://t.me/Zloypankrationists?text=Здравствуйте%2C%20я%20хочу%20стать%20${encodeURIComponent(job.name)}" target="_blank" class="btn btn-gold" style="padding:4px 16px; text-decoration:none; display:inline-block;">Устроиться</a>`}
+                </div>`;
+            }).join('');
+            document.getElementById('ui-jobs-list').innerHTML = jobsHTML;
+
+            // Бизнесы
+            let bizHTML = DB.availableBusinesses.map(biz => {
+                const owned = p.businesses.find(b => b.name === biz.name);
+                return `<div class="item-card">
+                    <div><b>${biz.name}</b><br><span style="color:var(--text-muted);">$${biz.cost.toLocaleString()}</span> | <span style="color:var(--green);">+$${biz.income}/день</span></div>
+                    ${owned ? '<span class="btn btn-green" style="padding:4px 12px;">Владеете</span>' : 
+                    `<button class="btn btn-gold" style="padding:4px 16px;" onclick="buyBusiness('${biz.name}')">Купить</button>`}
+                </div>`;
+            }).join('');
+            document.getElementById('ui-business-list').innerHTML = bizHTML;
+
+            // Админ-список сотрудников
+            let adminEmpHTML = DB.employees.map((e, i) => 
+                `<div class="list-item"><span>👤 ${e.name} (${e.role})</span><button class="btn btn-danger" style="padding:2px 12px;" onclick="adminRemoveEmployee(${i})">✕</button></div>`
+            ).join('');
+            document.getElementById('ui-admin-employees').innerHTML = adminEmpHTML || 'Сотрудников нет.';
+        }
+
+        // --- ИГРОВЫЕ ДЕЙСТВИЯ ---
+        function buyBusiness(name) {
+            const biz = DB.availableBusinesses.find(b => b.name === name);
+            if(!biz) return;
+            if(DB.player.balance < biz.cost) return alert("Недостаточно средств!");
+            DB.player.balance -= biz.cost;
+            DB.player.businesses.push({ name: biz.name, income: biz.income });
+            saveDB();
+            alert(`Вы купили ${biz.name}!`);
+        }
+
+        // --- АДМИН ДЕЙСТВИЯ ---
+        function checkAdminPass() {
+            if(document.getElementById('admin-pass-input').value === 'DMITRI1987') {
+                document.getElementById('admin-lock').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+            } else alert('Неверный пароль!');
+        }
+
+        function adminSetBank() { const v=parseFloat(document.getElementById('adm-bank-balance').value); if(!isNaN(v)){DB.bankBalance=v; saveDB();} }
+        function adminPublishNews() { const t=document.getElementById('adm-news-text').value; if(t.trim()){DB.news.unshift({text:t, date:new Date().toLocaleString()}); saveDB(); document.getElementById('adm-news-text').value='';} }
+        function adminSetOnline() { const v=parseInt(document.getElementById('adm-online').value); if(!isNaN(v)){DB.online=v; saveDB();} }
+        function adminGiveMoney() { const v=parseFloat(document.getElementById('adm-give-money').value); if(!isNaN(v)){DB.player.balance+=v; saveDB();} }
+        
+        function adminAddEmployee() {
+            const n = document.getElementById('adm-employee-name').value.trim();
+            const r = document.getElementById('adm-employee-role').value.trim();
+            if(n && r) { DB.employees.push({name:n, role:r}); saveDB(); document.getElementById('adm-employee-name').value=''; document.getElementById('adm-employee-role').value=''; }
+        }
+        function adminRemoveEmployee(i) { DB.employees.splice(i, 1); saveDB(); }
+
+        // --- НАВИГАЦИЯ ---
+        function switchPage(id) {
+            document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
+            document.getElementById('page-' + id).classList.add('active');
+            if(id !== 'admin') { document.getElementById('admin-lock').style.display = 'block'; document.getElementById('admin-panel').style.display = 'none'; }
+        }
+
+        window.onload = loadDB;
+    </script>
+</body>
+</html>
